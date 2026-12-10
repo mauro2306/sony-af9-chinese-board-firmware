@@ -22,6 +22,15 @@ Voici comment une **Sony KD-65AF9** européenne (BRAVIA OLED de 2018, Android TV
 | **Europe v6.6230** | S'installe et démarre (Play Store OK), **mais** : le port Ethernet n'obtient jamais de liaison, le Wi-Fi coupe toutes les 3 min environ, et **après une mise en veille l'écran affiche des lignes horizontales colorées ou reste noir** (le logo Sony est normal, l'interface s'entend toujours derrière) |
 | **Hong Kong v6.6230 (recommandé)** | Tout fonctionne : Play Store, Ethernet, image normale. Vous choisissez votre langue et votre pays pendant la configuration. |
 
+Voici l'écran avec le **firmware européen**, après une mise en veille (le motif change selon le menu affiché derrière) :
+
+<p>
+<img src="images/eu_firmware_lines_after_standby_1.jpg" width="49%" alt="Firmware européen sur la carte chinoise : lignes horizontales colorées après la veille">
+<img src="images/eu_firmware_lines_after_standby_2.jpg" width="49%" alt="Firmware européen sur la carte chinoise : lignes horizontales vertes et blanches après la veille">
+</p>
+
+Avec le **firmware HK**, l'image est normale.
+
 **Pourquoi :** la carte garde sa **destination** dans sa propre mémoire : `DESTINATION_DTMB_CN`, région CN (clé ModelVariation 39). Une mise à jour du firmware ne la modifie pas. Le firmware européen tourne donc avec une destination chinoise, et une partie du matériel se retrouve mal configurée. Hong Kong utilise la même norme TV que la Chine (DTMB), et le firmware HK correspond à cette destination.
 
 ## Anti-retour et dates de compilation (important)

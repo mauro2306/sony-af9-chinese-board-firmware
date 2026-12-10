@@ -22,6 +22,15 @@ This is how a European **Sony KD-65AF9** (BRAVIA OLED, 2018, Android TV 10) was 
 | **EU v6.6230** | Installs and boots (Play Store OK), **but**: the Ethernet port never gets a link, Wi-Fi drops every ~3 min, and **after standby the screen shows horizontal coloured lines or goes black** (the Sony logo is fine, the UI is still audible behind) |
 | **Hong Kong v6.6230 (recommended)** | Everything works: Play Store, Ethernet, normal picture. Choose your own language and country during setup. |
 
+What the screen looked like with the **EU firmware**, after standby (the pattern changes with the menu behind it):
+
+<p>
+<img src="images/eu_firmware_lines_after_standby_1.jpg" width="49%" alt="EU firmware on the Chinese board: coloured horizontal lines after standby">
+<img src="images/eu_firmware_lines_after_standby_2.jpg" width="49%" alt="EU firmware on the Chinese board: green and white horizontal lines after standby">
+</p>
+
+With the **HK firmware** the picture is normal.
+
 **Why:** the board keeps its **destination** in its own memory: `DESTINATION_DTMB_CN`, region CN (ModelVariation key 39). A firmware update does not change that. The EU firmware runs with a Chinese destination, and some hardware ends up misconfigured. Hong Kong uses the same TV standard as China (DTMB), so the HK firmware matches that destination.
 
 ## Rollback and timestamps (important)
