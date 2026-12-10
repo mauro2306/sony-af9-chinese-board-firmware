@@ -22,7 +22,7 @@ Voici comment une **Sony KD-65AF9** européenne (BRAVIA OLED de 2018, Android TV
 |---|---|
 | Chinois (d'origine) | Fonctionne, mais interface chinoise et pas de Google Play |
 | **Europe v6.6230** | S'installe et démarre (Play Store OK), **mais** : le port Ethernet n'obtient jamais de liaison, le Wi-Fi coupe toutes les 3 min environ, et **après une mise en veille l'écran affiche des lignes horizontales colorées ou reste noir** (le logo Sony est normal, l'interface s'entend toujours derrière) |
-| **Hong Kong v6.6230 (recommandé)** | Tout fonctionne : Play Store, Ethernet, image normale. Vous choisissez votre langue et votre pays pendant la configuration. |
+| **Hong Kong v6.6230 (recommandé)** | Fonctionne jusqu'ici : Play Store, liaison Ethernet, image normale après la veille. Observé sur une courte période seulement, sur une seule TV. Vous choisissez votre langue et votre pays pendant la configuration. |
 
 Voici l'écran avec le **firmware européen**, après une mise en veille (le motif change selon le menu affiché derrière) :
 
@@ -31,9 +31,9 @@ Voici l'écran avec le **firmware européen**, après une mise en veille (le mot
 <img src="images/eu_firmware_lines_after_standby_2.jpg" width="49%" alt="Firmware européen sur la carte chinoise : lignes horizontales vertes et blanches après la veille">
 </p>
 
-Avec le **firmware HK**, l'image est normale.
+Avec le **firmware HK**, l'image est normale jusqu'à présent (courte période d'observation).
 
-**Pourquoi :** la carte garde sa **destination** dans sa propre mémoire : `DESTINATION_DTMB_CN`, région CN (clé ModelVariation 39). Une mise à jour du firmware ne la modifie pas. Le firmware européen tourne donc avec une destination chinoise, et une partie du matériel se retrouve mal configurée. Hong Kong utilise la même norme TV que la Chine (DTMB), et le firmware HK correspond à cette destination.
+**Explication possible (une hypothèse, pas une certitude) :** la carte garde sa **destination** dans sa propre mémoire : `DESTINATION_DTMB_CN`, région CN (clé ModelVariation 39), et une mise à jour du firmware ne la modifie pas (ce point a été vérifié). Je suppose que le firmware européen, avec une destination chinoise, configure mal une partie du matériel, ce qui pourrait expliquer les problèmes d'Ethernet et d'affichage. Hong Kong utilise la même norme TV que la Chine (DTMB), le firmware HK correspond peut-être simplement mieux à cette destination. La cause exacte n'est pas identifiée, et un problème matériel ou de timing n'est pas exclu.
 
 ## Anti-retour et dates de compilation (important)
 
@@ -119,9 +119,9 @@ Faites une réinitialisation d'usine (Paramètres → Préférences de l'apparei
 
 ## Remarque sur le Wi-Fi
 
-La puce Wi-Fi (MediaTek MT7668) suit la région **CN** de la carte. On ne peut pas la changer sans root. Avec le firmware européen, ça provoquait une coupure toutes les 3 minutes environ sur un **canal 5 GHz DFS** (52 à 144). Solutions possibles :
+La puce Wi-Fi (MediaTek MT7668) suit la région **CN** de la carte. On ne peut pas la changer sans root. Avec le firmware européen, le Wi-Fi coupait toutes les 3 minutes environ sur un **canal 5 GHz DFS** (52 à 144) ; la région CN est la cause probable, mais ce n'est pas prouvé. Solutions possibles :
 
-- utiliser l'**Ethernet** : il fonctionne avec le firmware HK ; supprimez le réseau Wi-Fi enregistré pour que la TV reste toujours sur le câble ;
+- utiliser l'**Ethernet** : il fonctionne jusqu'ici avec le firmware HK ; supprimez le réseau Wi-Fi enregistré pour que la TV reste toujours sur le câble ;
 - ou régler le 5 GHz de la box sur les canaux **36 à 48**, ou passer en 2,4 GHz.
 
 Le noyau contient aussi les pilotes d'adaptateurs Ethernet USB (Realtek RTL8153 `r8152`, ASIX AX88179).
