@@ -6,7 +6,9 @@ Voici comment une **Sony KD-65AF9** européenne (BRAVIA OLED de 2018, Android TV
 
 - Pas de root, pas de déverrouillage du bootloader, pas de programmateur eMMC, pas de firmware modifié.
 - Uniquement des paquets OTA signés par Sony, installés par le propre outil de mise à jour de Sony, déclenché via ADB réseau.
-- La méthode devrait fonctionner sur les autres Sony Android TV « UR » de 2018 (A9F/AF9, ZF9, XF90…), mais elle n'a été testée que sur l'A9F/AF9 65".
+- Elle a été testée uniquement sur le modèle **65"** (KD-65AF9 avec une carte KD-65A9F).
+- Elle **devrait aussi fonctionner sur les 55" KD-55AF9 / KD-55A9F** : c'est la même famille OLED 2018, sur la même plateforme. Le paquet régional (`sony_atvotafull_2018_…_hka_auth.zip`) ne contient qu'un seul zip interne, que Sony utilise pour toute la gamme 2018 de la région, donc le 55" reçoit le même fichier. Ce n'est **pas testé** : vérifiez d'abord que votre carte indique aussi `DESTINATION_DTMB_CN` (`scripts/diag_readonly.sh`). Les retours sont bienvenus.
+- La même logique s'applique probablement aux autres Sony Android TV « UR » de 2018 (ZF9, XF90…) vendues avec des cartes chinoises, mais ce n'est pas testé non plus.
 
 ## Contexte
 
